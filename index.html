@@ -10,33 +10,48 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Vazirmatn, sans-serif; }
     body { background-color: #0b1120; color: #f8fafc; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 12px; }
 
-    /* نوار بالا */
-    .header-bar { width: 100%; max-width: 420px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    /* صفحه لاگین */
+    #loginSection { width: 100%; max-width: 380px; margin-top: 40px; background: #1e293b; border-radius: 24px; padding: 30px 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.5); border: 1px solid #334155; text-align: center; }
+    #loginSection h2 { color: #38bdf8; margin-bottom: 8px; font-size: 1.3rem; }
+    #loginSection p { color: #94a3b8; font-size: 0.85rem; margin-bottom: 24px; }
+    .form-group { margin-bottom: 15px; text-align: right; }
+    .form-group label { display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 6px; }
+    .login-input { width: 100%; padding: 13px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 0.95rem; outline: none; }
+    .login-input:focus { border-color: #38bdf8; }
+    .btn-login { width: 100%; padding: 13px; border-radius: 12px; border: none; background: #38bdf8; color: #0b1120; font-weight: bold; font-size: 1rem; cursor: pointer; margin-top: 10px; }
+    #loginError { color: #ef4444; font-size: 0.85rem; margin-top: 15px; display: none; }
+
+    /* بخش اصلی نرم‌افزار */
+    #mainApp { width: 100%; max-width: 420px; display: none; flex-direction: column; align-items: center; }
+
+    /* نوار وضعیت اپراتور و خروج */
+    .user-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 14px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 10px; font-size: 0.85rem; }
+    .user-info { display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 500; }
+    .btn-logout { background: none; border: none; color: #ef4444; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+
+    /* نوار کنترل گیت و آمار */
+    .header-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .gate-select-wrapper select { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 6px 12px; border-radius: 10px; font-weight: bold; font-size: 0.9rem; outline: none; }
 
-    /* کادر آمار و کلید همگام‌سازی */
-    .stats-card { width: 100%; max-width: 420px; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .stats-card { width: 100%; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .stats-card .info { display: flex; flex-direction: column; gap: 2px; }
     .stats-card .title { font-size: 0.8rem; color: #94a3b8; }
     .stats-card .numbers { font-weight: bold; font-size: 1.05rem; color: #22c55e; }
     
-    .btn-sync { background: #0f172a; border: 1px solid #475569; color: #38bdf8; padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; }
-    .btn-sync:active { transform: scale(0.95); }
+    .btn-sync { background: #0f172a; border: 1px solid #475569; color: #38bdf8; padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
     .sync-icon { display: inline-block; font-size: 0.95rem; }
 
-    /* نشانگر صف آفلاین */
     #syncBadge { display: none; background: #eab308; color: #000; font-size: 0.8rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; animation: pulse 1.5s infinite; }
 
-    /* اسکنر */
-    .scanner-container { width: 100%; max-width: 420px; position: relative; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 10px 25px rgba(0,0,0,0.6); border: 1px solid #1e293b; }
+    /* دوربین و اسکنر */
+    .scanner-container { width: 100%; position: relative; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 10px 25px rgba(0,0,0,0.6); border: 1px solid #1e293b; }
     #reader { width: 100%; }
 
-    /* پرده‌های وضعیت */
     .pause-screen, .loading-screen { position: absolute; inset: 0; background: rgba(11, 17, 32, 0.88); backdrop-filter: blur(4px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 20; }
     .spinner { width: 45px; height: 45px; border: 4px solid #1e293b; border-top: 4px solid #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 10px; }
 
     /* دکمه‌های کنترل */
-    .controls-grid { width: 100%; max-width: 420px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .controls-grid { width: 100%; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-top: 12px; }
     .btn { padding: 12px 6px; border-radius: 12px; border: none; font-weight: bold; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-pause { background: #ef4444; color: #fff; }
     .btn-resume { background: #22c55e; color: #fff; }
@@ -62,7 +77,7 @@
     .modal p.details { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
     .btn-next { margin-top: 18px; width: 100%; padding: 13px; border-radius: 12px; border: none; background: #38bdf8; color: #0b1120; font-weight: bold; font-size: 1rem; cursor: pointer; }
 
-    /* مدال جستجوی دستی */
+    /* مدال جستجو */
     .search-modal { background: #1e293b; width: 100%; max-width: 400px; max-height: 80vh; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; }
     .search-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 0.95rem; margin-bottom: 12px; outline: none; }
     .search-results { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; }
@@ -76,63 +91,93 @@
 </head>
 <body>
 
-  <!-- نوار بالای صفحه -->
-  <div class="header-bar">
-    <div class="gate-select-wrapper">
-      <select id="gateSelect" onchange="onGateChange()">
-        <option value="گیت ۱">گیت ۱</option>
-        <option value="گیت ۲">گیت ۲</option>
-        <option value="گیت ۳">گیت ۳</option>
-        <option value="گیت ۴">گیت ۴</option>
-        <option value="گیت ۵">گیت ۵</option>
-      </select>
+  <!-- صفحه لاگین مامور -->
+  <div id="loginSection">
+    <h2>ورود ماموران گیت</h2>
+    <p>جهت شروع پذیرش، وارد حساب خود شوید</p>
+    <div class="form-group">
+      <label>نام کاربری:</label>
+      <input type="text" id="usernameInput" class="login-input" placeholder="مثال: reza">
     </div>
-    <div style="font-size: 0.85rem; color: #94a3b8;">کنترل ورودی رویداد</div>
+    <div class="form-group">
+      <label>کلمه عبور:</label>
+      <input type="password" id="passwordInput" class="login-input" placeholder="••••••••">
+    </div>
+    <button class="btn-login" onclick="handleLogin()">ورود به سامانه</button>
+    <div id="loginError"></div>
   </div>
 
-  <!-- کارت آمار + دکمه همگام‌سازی -->
-  <div class="stats-card">
-    <div class="info">
-      <div class="title">حاضرین در سالن:</div>
-      <div class="numbers"><span id="statPresent">۰</span> از <span id="statTotal">۰</span> نفر (<span id="statPercent">۰٪</span>)</div>
-    </div>
-    <button id="syncBtn" class="btn-sync" onclick="forceSyncAll()">
-      <span class="sync-icon" id="syncIcon">🔄</span>
-      <span id="syncText">همگام‌سازی</span>
-    </button>
-  </div>
-
-  <div id="syncBadge">⏳ <span id="queueCount">۰</span> نفر در صف ارسال به شیت</div>
-
-  <!-- کادر اسکنر -->
-  <div class="scanner-container">
-    <div id="reader"></div>
-
-    <div class="loading-screen" id="loadingScreen">
-      <div class="spinner"></div>
-      <p id="loadingText">در حال استعلام و ثبت...</p>
+  <!-- رابط کاربری اصلی اسکنر -->
+  <div id="mainApp">
+    
+    <!-- نوار هویت مامور -->
+    <div class="user-bar">
+      <div class="user-info">
+        <span>👤</span>
+        <span id="activeUserLabel">مامور: در حال بارگذاری...</span>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">خروج از حساب</button>
     </div>
 
-    <div class="pause-screen" id="pauseScreen">
-      <span style="font-size: 3rem;">⏸️</span>
-      <p>اسکن موقتاً متوقف است</p>
+    <!-- نوار گیت -->
+    <div class="header-bar">
+      <div class="gate-select-wrapper">
+        <select id="gateSelect" onchange="onGateChange()">
+          <option value="گیت ۱">گیت ۱</option>
+          <option value="گیت ۲">گیت ۲</option>
+          <option value="گیت ۳">گیت ۳</option>
+          <option value="گیت ۴">گیت ۴</option>
+          <option value="گیت ۵">گیت ۵</option>
+        </select>
+      </div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">پذیرش مهمانان</div>
     </div>
+
+    <!-- کارت آمار -->
+    <div class="stats-card">
+      <div class="info">
+        <div class="title">حاضرین در سالن:</div>
+        <div class="numbers"><span id="statPresent">۰</span> از <span id="statTotal">۰</span> نفر (<span id="statPercent">۰٪</span>)</div>
+      </div>
+      <button id="syncBtn" class="btn-sync" onclick="forceSyncAll()">
+        <span class="sync-icon" id="syncIcon">🔄</span>
+        <span id="syncText">همگام‌سازی</span>
+      </button>
+    </div>
+
+    <div id="syncBadge">⏳ <span id="queueCount">۰</span> نفر در صف ارسال به شیت</div>
+
+    <!-- کادر اسکنر -->
+    <div class="scanner-container">
+      <div id="reader"></div>
+
+      <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <p id="loadingText">در حال استعلام و ثبت...</p>
+      </div>
+
+      <div class="pause-screen" id="pauseScreen">
+        <span style="font-size: 3rem;">⏸️</span>
+        <p>اسکن موقتاً متوقف است</p>
+      </div>
+    </div>
+
+    <!-- ابزارهای کنترل -->
+    <div class="controls-grid">
+      <button id="toggleBtn" class="btn btn-pause" onclick="toggleScanner()">
+        <span>⏹ توقف اسکن</span>
+      </button>
+      <button id="torchBtn" class="btn btn-tool" onclick="toggleTorch()">
+        <span>🔦 چراغ</span>
+      </button>
+      <button class="btn btn-tool" onclick="openSearchModal()">
+        <span>🔍 جستجو</span>
+      </button>
+    </div>
+
   </div>
 
-  <!-- ابزارهای کمکی -->
-  <div class="controls-grid">
-    <button id="toggleBtn" class="btn btn-pause" onclick="toggleScanner()">
-      <span>⏹ توقف اسکن</span>
-    </button>
-    <button id="torchBtn" class="btn btn-tool" onclick="toggleTorch()">
-      <span>🔦 چراغ</span>
-    </button>
-    <button class="btn btn-tool" onclick="openSearchModal()">
-      <span>🔍 جستجو</span>
-    </button>
-  </div>
-
-  <!-- مودال نمایش نتیجه اسکن -->
+  <!-- مودال نمایش نتیجه -->
   <div class="overlay" id="overlay">
     <div class="modal" id="modalCard">
       <div class="icon-wrapper" id="modalIcon"></div>
@@ -158,21 +203,94 @@
   </div>
 
   <script>
-    // آدرس وب‌اپ گوگل اسکریپت خود را در خط زیر جایگزین کنید:
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymO0diGqoix79KziPpugPllS923hUs9cwK4IiGRr3Hp3rrIztWSJ9F29_hj-U6U-LnKw/exec";
+    // آدرس اسکریپت وب‌اپ گوگل خود را در خط زیر جایگزین کنید:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm4wBIt7G_SYlncf-z9lkEivuCL4Uf48c-skR7nWVWi8Az4esdLLhkPnZ4yVocVOFfeg/exec";
 
-    let html5QrCode;
+    let html5QrCode = null;
     let isProcessing = false;
     let isUserPaused = false;
     let isTorchOn = false;
     let searchTimeout = null;
-    let currentSearchResults = []; // نگه‌داری لیست جستجو در حافظه برای جلوگیری از باگ کاراکترها
+    let currentSearchResults = [];
+    let currentOperator = null;
 
-    const gateSelect = document.getElementById('gateSelect');
-    gateSelect.value = localStorage.getItem('app_gate') || "گیت ۱";
+    // ۱. بررسی وضعیت ورود در ابتدای بارگذاری صفحه
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('app_operator');
+      if (savedUser) {
+        currentOperator = JSON.parse(savedUser);
+        startApp();
+      } else {
+        showLogin();
+      }
+    });
+
+    function showLogin() {
+      document.getElementById('loginSection').style.display = 'block';
+      document.getElementById('mainApp').style.display = 'none';
+      if (html5QrCode) {
+        html5QrCode.stop().catch(()=>{});
+        html5QrCode = null;
+      }
+    }
+
+    async function handleLogin() {
+      const u = document.getElementById('usernameInput').value.trim();
+      const p = document.getElementById('passwordInput').value.trim();
+      const errBox = document.getElementById('loginError');
+
+      if (!u || !p) {
+        errBox.innerText = 'لطفاً نام کاربری و رمز را وارد کنید.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      errBox.innerText = 'در حال اعتبارسنجی...';
+      errBox.style.color = '#38bdf8';
+      errBox.style.display = 'block';
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=login&u=${encodeURIComponent(u)}&p=${encodeURIComponent(p)}`);
+        const data = await res.json();
+
+        if (data.success) {
+          currentOperator = { username: data.username, name: data.name };
+          localStorage.setItem('app_operator', JSON.stringify(currentOperator));
+          errBox.style.display = 'none';
+          startApp();
+        } else {
+          errBox.innerText = data.message;
+          errBox.style.color = '#ef4444';
+        }
+      } catch (err) {
+        errBox.innerText = 'خطا در ارتباط با سرور. وضعیت اینترنت را چک کنید.';
+        errBox.style.color = '#ef4444';
+      }
+    }
+
+    function handleLogout() {
+      if (confirm('آیا از خروج از حساب اطمینان دارید؟')) {
+        localStorage.removeItem('app_operator');
+        currentOperator = null;
+        showLogin();
+      }
+    }
+
+    function startApp() {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'flex';
+      document.getElementById('activeUserLabel').innerText = `مامور: ${currentOperator.name}`;
+
+      const gateSelect = document.getElementById('gateSelect');
+      gateSelect.value = localStorage.getItem('app_gate') || "گیت ۱";
+
+      initScanner();
+      fetchInitialStats();
+      updateQueueUI();
+    }
 
     function onGateChange() {
-      localStorage.setItem('app_gate', gateSelect.value);
+      localStorage.setItem('app_gate', document.getElementById('gateSelect').value);
     }
 
     function triggerFeedback(type) {
@@ -225,31 +343,26 @@
       }
     }
 
-    // دوربین فقط زمانی اسکن می‌کند که هیچ مدالی باز نباشد
     function onScanSuccess(decodedText) {
-      if (isSearchModalOpen() || isProcessing || isUserPaused) return;
+      if (document.getElementById('searchOverlay').style.display === 'flex' || isProcessing || isUserPaused) return;
       processCheckIn(decodedText);
     }
 
-    function isSearchModalOpen() {
-      return document.getElementById('searchOverlay').style.display === 'flex';
-    }
-
-    // پردازش واحد برای دوربین و جستجوی دستی
     async function processCheckIn(rawCode) {
       isProcessing = true;
       const code = String(rawCode).trim();
-      const currentGate = gateSelect.value;
+      const currentGate = document.getElementById('gateSelect').value;
+      const opName = currentOperator ? currentOperator.name : "نامشخص";
       const localData = getLocalScanned();
 
-      // ۱. بررسی تکراری روی همین گوشی
       if (localData[code.toLowerCase()]) {
         const prev = localData[code.toLowerCase()];
         showModal({
           status: 'duplicate',
           name: prev.name || 'مهمان',
           time: prev.time,
-          gate: prev.gate || 'همین گیت'
+          gate: prev.gate || 'همین گیت',
+          operator: prev.operator || opName
         });
         return;
       }
@@ -258,32 +371,33 @@
       document.getElementById('loadingScreen').style.display = 'flex';
 
       try {
-        const res = await fetch(`${SCRIPT_URL}?code=${encodeURIComponent(code)}&gate=${encodeURIComponent(currentGate)}`);
+        const res = await fetch(`${SCRIPT_URL}?code=${encodeURIComponent(code)}&gate=${encodeURIComponent(currentGate)}&op=${encodeURIComponent(opName)}`);
         const data = await res.json();
         document.getElementById('loadingScreen').style.display = 'none';
 
         if (data.status === 'success') {
-          saveLocalScanned(code, { name: data.name, time: data.time, gate: currentGate });
+          saveLocalScanned(code, { name: data.name, time: data.time, gate: currentGate, operator: opName });
           if (data.stats) updateStatsUI(data.stats);
         } else if (data.status === 'duplicate') {
-          saveLocalScanned(code, { name: data.name, time: data.time, gate: data.gate });
+          saveLocalScanned(code, { name: data.name, time: data.time, gate: data.gate, operator: data.operator });
         }
         showModal(data);
 
       } catch (err) {
         document.getElementById('loadingScreen').style.display = 'none';
         const nowTime = new Date().toLocaleTimeString('fa-IR');
-        saveLocalScanned(code, { name: 'کارت آفلاین', time: nowTime, gate: currentGate });
+        saveLocalScanned(code, { name: 'کارت آفلاین', time: nowTime, gate: currentGate, operator: opName });
 
         const queue = getOfflineQueue();
-        queue.push({ code: code, gate: currentGate, time: nowTime });
+        queue.push({ code: code, gate: currentGate, time: nowTime, op: opName });
         saveOfflineQueue(queue);
 
         showModal({
           status: 'offline',
           name: `کد: ${code}`,
           time: nowTime,
-          gate: currentGate
+          gate: currentGate,
+          operator: opName
         });
       }
     }
@@ -304,14 +418,14 @@
         title.innerText = 'حضور تأیید شد';
         title.style.color = '#22c55e';
         name.innerText = data.name;
-        details.innerHTML = `${data.org}<br>ساعت: <b>${data.time}</b> | <b>${data.gate}</b>`;
+        details.innerHTML = `${data.org}<br>ساعت: <b>${data.time}</b> | <b>${data.gate}</b><br><small style="color:#94a3b8">ثبت توسط: ${data.operator}</small>`;
       } else if (data.status === 'duplicate') {
         triggerFeedback('error');
         icon.innerHTML = '⚠️';
         title.innerText = 'کارت تکراری!';
         title.style.color = '#eab308';
         name.innerText = data.name;
-        details.innerHTML = `<span style="color:#ef4444">این فرد قبلاً پذیرش شده است.</span><br>زمان: <b>${data.time}</b> (${data.gate})`;
+        details.innerHTML = `<span style="color:#ef4444">این فرد قبلاً پذیرش شده است.</span><br>زمان: <b>${data.time}</b> (${data.gate})<br><small style="color:#94a3b8">ثبت‌کننده: ${data.operator || 'نامشخص'}</small>`;
       } else if (data.status === 'offline') {
         triggerFeedback('success');
         icon.innerHTML = '💾';
@@ -365,14 +479,13 @@
       }
     }
 
-    // همگام‌سازی خودکار در پس‌زمینه
     async function syncOfflineQueue() {
       let queue = getOfflineQueue();
       if (queue.length === 0 || !navigator.onLine) return;
 
       const item = queue[0];
       try {
-        const res = await fetch(`${SCRIPT_URL}?code=${encodeURIComponent(item.code)}&gate=${encodeURIComponent(item.gate)}&time=${encodeURIComponent(item.time)}`);
+        const res = await fetch(`${SCRIPT_URL}?code=${encodeURIComponent(item.code)}&gate=${encodeURIComponent(item.gate)}&time=${encodeURIComponent(item.time)}&op=${encodeURIComponent(item.op || 'نامشخص')}`);
         const data = await res.json();
         queue.shift();
         saveOfflineQueue(queue);
@@ -381,7 +494,6 @@
     }
     setInterval(syncOfflineQueue, 5000);
 
-    // همگام‌سازی اجباری با کلیک روی کلید (Force Sync)
     async function forceSyncAll() {
       const icon = document.getElementById('syncIcon');
       const text = document.getElementById('syncText');
@@ -405,7 +517,6 @@
       }
     }
 
-    // مدیریت جستجوی دستی بدون باگ
     function openSearchModal() {
       document.getElementById('searchOverlay').style.display = 'flex';
       const input = document.getElementById('manualInput');
@@ -461,12 +572,11 @@
       `).join('');
     }
 
-    // ثبت قطعی و تضمین‌شده بر اساس شماره ردیف
     function registerByIndex(index) {
       const item = currentSearchResults[index];
       if (!item) return;
       closeSearchModal();
-      isProcessing = false; // رفع قفل
+      isProcessing = false;
       processCheckIn(item.code);
     }
 
@@ -484,18 +594,15 @@
       } catch (e) {}
     }
 
-    // راه‌اندازی دوربین
-    html5QrCode = new Html5Qrcode("reader", {
-      experimentalFeatures: { useBarCodeDetectorIfSupported: true }
-    });
-    html5QrCode.start(
-      { facingMode: "environment" },
-      { fps: 20, qrbox: (w, h) => { const size = Math.floor(Math.min(w, h) * 0.75); return { width: size, height: size }; }, aspectRatio: 1.0 },
-      onScanSuccess
-    ).catch(err => { alert("خطای دوربین: لطفاً اجازه دسترسی را صادر کنید."); });
-
-    fetchInitialStats();
-    updateQueueUI();
+    function initScanner() {
+      if (html5QrCode) return;
+      html5QrCode = new Html5Qrcode("reader", { experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 20, qrbox: (w, h) => { const size = Math.floor(Math.min(w, h) * 0.75); return { width: size, height: size }; }, aspectRatio: 1.0 },
+        onScanSuccess
+      ).catch(err => { console.log(err); });
+    }
   </script>
 </body>
 </html>
