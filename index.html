@@ -21,15 +21,17 @@
     .btn-login { width: 100%; padding: 13px; border-radius: 12px; border: none; background: #38bdf8; color: #0b1120; font-weight: bold; font-size: 1rem; cursor: pointer; margin-top: 10px; }
     #loginError { color: #ef4444; font-size: 0.85rem; margin-top: 15px; display: none; }
 
-    /* بخش اصلی نرم‌افزار */
+    /* بخش اصلی */
     #mainApp { width: 100%; max-width: 420px; display: none; flex-direction: column; align-items: center; }
 
-    /* نوار وضعیت اپراتور و خروج */
-    .user-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 14px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 10px; font-size: 0.85rem; }
+    /* نوار کاربری */
+    .user-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 8px 12px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 10px; font-size: 0.85rem; }
     .user-info { display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 500; }
+    .user-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-reset-cache { background: #334155; border: none; color: #f59e0b; font-size: 0.75rem; padding: 5px 8px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     .btn-logout { background: none; border: none; color: #ef4444; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
 
-    /* نوار کنترل گیت و آمار */
+    /* نوار گیت و آمار */
     .header-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .gate-select-wrapper select { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 6px 12px; border-radius: 10px; font-weight: bold; font-size: 0.9rem; outline: none; }
 
@@ -107,16 +109,19 @@
     <div id="loginError"></div>
   </div>
 
-  <!-- رابط کاربری اصلی اسکنر -->
+  <!-- رابط کاربری اصلی -->
   <div id="mainApp">
     
-    <!-- نوار هویت مامور -->
+    <!-- نوار هویت مامور + دکمه ریست تست -->
     <div class="user-bar">
       <div class="user-info">
         <span>👤</span>
-        <span id="activeUserLabel">مامور: در حال بارگذاری...</span>
+        <span id="activeUserLabel">مامور: ...</span>
       </div>
-      <button class="btn-logout" onclick="handleLogout()">خروج از حساب</button>
+      <div class="user-actions">
+        <button class="btn-reset-cache" onclick="clearLocalTestCache()" title="پاک کردن کش اسکن‌های این گوشی برای تست مجدد">🗑️ ریست تست</button>
+        <button class="btn-logout" onclick="handleLogout()">خروج</button>
+      </div>
     </div>
 
     <!-- نوار گیت -->
@@ -128,9 +133,14 @@
           <option value="گیت ۳">گیت ۳</option>
           <option value="گیت ۴">گیت ۴</option>
           <option value="گیت ۵">گیت ۵</option>
+          <option value="گیت ۶">گیت ۶</option>
+          <option value="گیت ۷">گیت ۷</option>
+          <option value="گیت ۸">گیت ۸</option>
+          <option value="گیت ۹">گیت ۹</option>
+          <option value="گیت ۱۰">گیت ۱۰</option>
         </select>
       </div>
-      <div style="font-size: 0.85rem; color: #94a3b8;">پذیرش مهمانان</div>
+      <div style="font-size: 0.85rem; color: #94a3b8;">پذیرش همایش</div>
     </div>
 
     <!-- کارت آمار -->
@@ -203,8 +213,8 @@
   </div>
 
   <script>
-    // آدرس اسکریپت وب‌اپ گوگل خود را در خط زیر جایگزین کنید:
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzm4wBIt7G_SYlncf-z9lkEivuCL4Uf48c-skR7nWVWi8Az4esdLLhkPnZ4yVocVOFfeg/exec";
+    // آدرس وب‌اپ گوگل اسکریپت خود را در خط زیر قرار دهید:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1a3p0k_jkN7pLw0kJL8eKJSsfJkakwfp0U3ZC0lnhcZzOGVzufDOTtaHX45V1qQMJ/exec";
 
     let html5QrCode = null;
     let isProcessing = false;
@@ -214,7 +224,6 @@
     let currentSearchResults = [];
     let currentOperator = null;
 
-    // ۱. بررسی وضعیت ورود در ابتدای بارگذاری صفحه
     window.addEventListener('DOMContentLoaded', () => {
       const savedUser = localStorage.getItem('app_operator');
       if (savedUser) {
@@ -263,7 +272,7 @@
           errBox.style.color = '#ef4444';
         }
       } catch (err) {
-        errBox.innerText = 'خطا در ارتباط با سرور. وضعیت اینترنت را چک کنید.';
+        errBox.innerText = 'خطا در ارتباط با سرور. اینترنت را بررسی کنید.';
         errBox.style.color = '#ef4444';
       }
     }
@@ -273,6 +282,16 @@
         localStorage.removeItem('app_operator');
         currentOperator = null;
         showLogin();
+      }
+    }
+
+    // تابع پاکسازی حافظه تست گوشی
+    function clearLocalTestCache() {
+      if (confirm('آیا مطمئن هستید؟ با این کار تاریخچه اسکن‌های محلی این گوشی پاک می‌شود تا بتوانید کارت‌ها را مجدداً برای تست اسکن کنید.')) {
+        localStorage.removeItem('local_scanned_cards');
+        localStorage.removeItem('offline_queue');
+        updateQueueUI();
+        alert('حافظه موقت گوشی با موفقیت ریست شد ✓');
       }
     }
 
@@ -447,7 +466,7 @@
 
     function resumeScanning() {
       document.getElementById('overlay').style.display = 'none';
-      setTimeout(() => { isProcessing = false; }, 300);
+      setTimeout(() => { isProcessing = false; }, 250);
     }
 
     function toggleScanner() {
